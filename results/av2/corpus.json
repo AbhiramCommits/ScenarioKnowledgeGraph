@@ -1,0 +1,54 @@
+{
+  "raw_track_points": 8375830,
+  "n_scenarios": 4000,
+  "n_agents": 183133,
+  "n_lanes": 113074,
+  "n_edges": 222979,
+  "edges_by_type": {
+    "TRAVELS_ON_LANE": 219860,
+    "LEADS": 1824,
+    "STOPS": 608,
+    "CROSSES": 173,
+    "TURNS_RIGHT": 154,
+    "TURNS_LEFT": 134,
+    "BRAKES": 113,
+    "CUTS_IN": 58,
+    "ONCOMING_AT_TURN": 42,
+    "NEAR_MISS": 13
+  },
+  "scenarios_by_type": {
+    "BRAKES": 112,
+    "CROSSES": 134,
+    "CUTS_IN": 54,
+    "LEADS": 1658,
+    "NEAR_MISS": 12,
+    "ONCOMING_AT_TURN": 27,
+    "STOPS": 608,
+    "TRAVELS_ON_LANE": 4000,
+    "TURNS_LEFT": 134,
+    "TURNS_RIGHT": 154
+  },
+  "wall_clock_seconds": 339.41,
+  "rows_per_second": 24678,
+  "spark_version": "4.3.0",
+  "spark_partitions": 4,
+  "n_nodes_loaded": 300207,
+  "n_edges_loaded": 222979,
+  "node_types": {
+    "Agent": 183133,
+    "Lane": 113074,
+    "Scenario": 4000
+  },
+  "edge_types": {
+    "TRAVELS_ON_LANE": 219860,
+    "LEADS": 1824,
+    "CUTS_IN": 58,
+    "STOPS": 608,
+    "TURNS_RIGHT": 154,
+    "TURNS_LEFT": 134,
+    "ONCOMING_AT_TURN": 42,
+    "CROSSES": 173,
+    "BRAKES": 113,
+    "NEAR_MISS": 13
+  }
+}

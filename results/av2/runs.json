@@ -1,0 +1,556 @@
+{
+ "queries": {
+  "cut_in": "a car moves into the ego's lane from the side, right in front of it",
+  "lead_brakes": "the car the ego is following slows down hard",
+  "pedestrian_crosses": "a person walks across the road ahead of the ego",
+  "cyclist_crosses": "someone on a bike rides across the road ahead of the ego",
+  "left_turn_oncoming": "the ego turns left while traffic comes the other way",
+  "right_turn_pedestrian": "the ego turns right and a person walks across in front of it",
+  "stops_for_pedestrian": "the ego stops to let a person walk across",
+  "cut_in_then_brakes": "a car moves in front of the ego from the side and then slows down hard"
+ },
+ "runs": {
+  "cut_in": {
+   "sql": [
+    "18d1a87a-d201-4100-a1ee-defb9f4b05ab",
+    "2108e14f-0029-4522-8b51-7ec268d68080",
+    "1ef7a67c-af2d-4056-bfc1-d9f2c9da14a1",
+    "28dd8bf1-2f42-4fce-bcb2-9ccc27f110c7",
+    "1d3accfc-2751-4f18-8ea4-8b976514f09a",
+    "10769419-0b96-4799-8ee4-eb834662de56",
+    "1d2ffbb6-4834-4914-abf2-b2d63aa147fb",
+    "17e0e812-5511-4729-8072-167d44f332c9",
+    "147517ed-d8c2-43ad-ba07-6fe012a741be",
+    "1de150dc-d755-4a53-9831-b500bf652324"
+   ],
+   "bm25": [
+    "1edea06e-3db1-4feb-b687-ad92cbceb45f",
+    "0b299d37-6354-4840-9886-b2607f5fa5d6",
+    "130b45cd-3205-469d-849b-ab4f29cb50be",
+    "04e8e751-f9c7-4058-80d5-e1f050485b1e",
+    "28bd4126-351b-42a3-a119-d8315436eadf",
+    "001d7c9e-4f80-4d1d-9ad9-5b6432c4fb36",
+    "0044b5c0-f492-43b3-ae9c-daa8ff1c9584",
+    "05df5f85-61ea-4026-863d-3ea011bc60f1",
+    "072617d6-0d73-41f5-96b8-1d348e962ebe",
+    "07393622-6f74-4d88-9a08-f550b702f5cc"
+   ],
+   "dense": [
+    "13e04e43-20b9-4ba7-8a7e-98124934a41d",
+    "18cb8fb4-2147-4a6c-b1d0-037e930e4157",
+    "204ddd3c-0ce8-491c-96a2-2ca0534f67ad",
+    "1edea06e-3db1-4feb-b687-ad92cbceb45f",
+    "072617d6-0d73-41f5-96b8-1d348e962ebe",
+    "07393622-6f74-4d88-9a08-f550b702f5cc",
+    "1efb5a97-a557-4083-b6dc-153c09c86791",
+    "28c5b1c4-e3cb-4255-ae3f-071ff1e88564",
+    "1a863e33-d17b-4aaf-8a32-e119f4211d90",
+    "1fe6fdd2-8078-4c8d-bfbc-87128abb5ef5"
+   ],
+   "graph": [
+    "1edea06e-3db1-4feb-b687-ad92cbceb45f",
+    "130b45cd-3205-469d-849b-ab4f29cb50be",
+    "109c22b6-34ce-4265-849c-ad690fdda60a",
+    "07393622-6f74-4d88-9a08-f550b702f5cc",
+    "06df5022-41b1-47cf-aa7d-cff3f741a01d",
+    "1db4fe14-84f7-4e65-a5b4-af3da0d9b604",
+    "2581d1e3-77be-4f8c-a132-24bae8428ffe",
+    "18948b3a-c740-495d-82bf-4ee3c3ad2a9f",
+    "082524cc-4abb-4e62-ac76-0a5a7cb3e75f",
+    "16da7854-4354-4fb7-b526-bf1a1019ca35"
+   ],
+   "hybrid": [
+    "1edea06e-3db1-4feb-b687-ad92cbceb45f",
+    "07393622-6f74-4d88-9a08-f550b702f5cc",
+    "130b45cd-3205-469d-849b-ab4f29cb50be",
+    "072617d6-0d73-41f5-96b8-1d348e962ebe",
+    "16da7854-4354-4fb7-b526-bf1a1019ca35",
+    "2581d1e3-77be-4f8c-a132-24bae8428ffe",
+    "05df5f85-61ea-4026-863d-3ea011bc60f1",
+    "13a44602-6e1f-4a21-a086-e72276cdccec",
+    "1efb5a97-a557-4083-b6dc-153c09c86791",
+    "1448bacc-84f0-4aca-abbd-769e63fe6d10"
+   ]
+  },
+  "lead_brakes": {
+   "sql": [
+    "0d82a152-a560-45f8-9e5a-d2b3eff81051",
+    "1e5895bb-f968-4e60-804d-696556bc9e63",
+    "1927b8be-d255-4bb1-9f6e-4a50d79a6019",
+    "0526691b-3d9e-4a75-a8fc-88fc5acdb794",
+    "0a781398-cbbb-40a2-8ec3-260bb4282e4f",
+    "272e8661-571f-4f51-a633-e70af5ed899d",
+    "06c020cd-9b25-4108-820a-6fa0b01a7b92",
+    "079e7a45-177a-4fe4-bfe9-afe3adbd50d0",
+    "1bd8c6ed-0726-4bd3-8c32-22134ca7efad",
+    "135d07a3-3f33-44a0-a091-c342e7cf4b6c"
+   ],
+   "bm25": [
+    "00a28ba6-9343-42b7-9458-5aebdf1a7360",
+    "00bb46d3-2f4e-4c7b-95bd-51a65ff9670e",
+    "00de80df-9dfe-4ef7-a17f-7855caf9878f",
+    "011d6552-93e1-4766-a2ac-8209ef17f9c9",
+    "0136e98b-3f68-4cb4-9b5c-cbe5799980c9",
+    "01cf2434-2b72-41fd-8fd8-439038f90959",
+    "01dc8c71-9e9b-483b-91a5-e71d093659ee",
+    "020128fb-4f88-4901-b942-2b815fbf0738",
+    "022accfa-a406-419b-bdad-b2867370b477",
+    "024bfe25-e29a-4b12-9edb-5bb727cf27a1"
+   ],
+   "dense": [
+    "065b18ed-4eca-4272-8fc8-fe58e6cd4c3b",
+    "2182cc61-8aff-4b50-85fa-db7f01a2ca75",
+    "19aeafad-6999-43e9-ba37-d11e4560a9af",
+    "21409f68-ffa3-468d-82ee-660c859da529",
+    "205b48f4-33fb-47ab-b18f-b119a8a1854a",
+    "206aba1c-8752-410a-969a-3df356d3df39",
+    "2723aa5e-dabd-4e86-a1dc-5fe3815d8f28",
+    "153aca6d-38f6-400f-b072-ce7b9314798a",
+    "153b8bf8-f862-4ca0-b6ed-059b53188853",
+    "169560d4-8f08-41a9-bdad-c3c6a0c61ae8"
+   ],
+   "graph": [
+    "1b470452-d193-4daf-a5a2-9ebfe0f6ad39",
+    "076cdd73-0b66-491b-aadb-24742d48cb07",
+    "1f9131a1-16e3-4ae1-b861-57637e486aeb",
+    "22de37dc-b6b8-40c6-8f5b-e45a66e046f4",
+    "1f4c9c2c-61f4-41c9-a5f9-aaf4d262789c",
+    "141a32b6-b14c-4e72-bc01-36599c8af78d",
+    "02491617-bad6-4ad0-aead-e8cabc6bb48c",
+    "02c22132-7ab8-4b93-9925-cc5bc1759061",
+    "0aaabfd9-5358-45f1-9f4a-77d316da2286",
+    "0d5421f8-e8c6-4d09-bbe1-0ed82f7baf64"
+   ],
+   "hybrid": [
+    "065b18ed-4eca-4272-8fc8-fe58e6cd4c3b",
+    "00a28ba6-9343-42b7-9458-5aebdf1a7360",
+    "1b470452-d193-4daf-a5a2-9ebfe0f6ad39",
+    "2182cc61-8aff-4b50-85fa-db7f01a2ca75",
+    "00bb46d3-2f4e-4c7b-95bd-51a65ff9670e",
+    "076cdd73-0b66-491b-aadb-24742d48cb07",
+    "19aeafad-6999-43e9-ba37-d11e4560a9af",
+    "00de80df-9dfe-4ef7-a17f-7855caf9878f",
+    "1f9131a1-16e3-4ae1-b861-57637e486aeb",
+    "21409f68-ffa3-468d-82ee-660c859da529"
+   ]
+  },
+  "pedestrian_crosses": {
+   "sql": [
+    "130f9153-a9b5-4c8d-81da-d3b640e4f199",
+    "1ee6d0dd-f646-464b-88a9-8166d49714f0",
+    "247372c4-fe3d-45df-be86-77ae4226eeaa",
+    "20793054-efaf-41f9-9795-d85f2f45e219",
+    "06f56126-51fe-4fbd-bc4e-e2b8e7c223a4",
+    "15701eb4-012c-49f6-a65a-70f5551af52e",
+    "069a535b-bedd-4692-87f6-472b26395f1a",
+    "1bb5e4cb-ec96-454c-9958-2d9b2c1d3dd7",
+    "24520ce8-038f-4e5e-a455-8c06877504ab",
+    "0de98060-0425-4e4a-b516-b893a2ccf7a0"
+   ],
+   "bm25": [
+    "18b8e96d-3b0c-4a27-b6aa-ebb7b7f8fc13",
+    "22dd494f-a2ba-4963-8fb2-2271964d08c0",
+    "1cff4361-00fc-445c-bc2c-eddd7c3c233f",
+    "00170a57-eb8a-4947-8b7d-7b12af7af2db",
+    "00b87c67-701e-40e4-a1b7-002717d0a4e5",
+    "00bd1af3-e5a4-4042-b0dd-627f6cc66ee8",
+    "011f5450-0124-43f2-8374-9322c5f99c50",
+    "02aa936c-8c1a-4be9-97f2-76455b9351a7",
+    "0467d8fb-9727-4907-bad5-4dedcefb04a7",
+    "06938a52-155f-48eb-ac49-b89a16fe38f0"
+   ],
+   "dense": [
+    "2184cd59-c00b-4ee0-9c6b-a484bb574695",
+    "0d357f04-02f5-40e1-95bf-04fedc364bee",
+    "0d1bff5c-de65-45e2-a18b-af328b9acfa6",
+    "0d176721-4cab-4a56-bd9f-b65938c5fcb8",
+    "1e03ec64-508d-43a8-bf88-edf2656e0865",
+    "02bd8f8c-e552-42d4-a23c-8d9d2e153b7b",
+    "22def9f9-09e2-42ce-a630-4e0028e606b8",
+    "23685bb5-23bc-485f-87a2-cfb194664a69",
+    "27f94b9b-c8e1-4604-9330-25e098392bd7",
+    "146342ee-8966-48e7-ae31-4cf7d3404774"
+   ],
+   "graph": [
+    "11e0d7a6-e2ab-4cea-a974-3b3de13202d2",
+    "06938a52-155f-48eb-ac49-b89a16fe38f0",
+    "1b8327aa-e11b-42b0-9e30-fcbd43d5d8af",
+    "1cff4361-00fc-445c-bc2c-eddd7c3c233f",
+    "162c467d-a478-407c-902c-249eedc6f8f0",
+    "22499ace-38ce-4a6a-8c10-52c316f8d30d",
+    "01c53999-fca1-4c5c-b790-56d05a62d45d",
+    "27182fa6-da3f-4516-92ab-9ef0b0992b98",
+    "0a028088-64cb-4446-88b5-53c409146669",
+    "146342ee-8966-48e7-ae31-4cf7d3404774"
+   ],
+   "hybrid": [
+    "06938a52-155f-48eb-ac49-b89a16fe38f0",
+    "11e0d7a6-e2ab-4cea-a974-3b3de13202d2",
+    "0a028088-64cb-4446-88b5-53c409146669",
+    "0b73d8a2-31c3-43f1-bcff-f80401b09afc",
+    "096b0afc-973d-4c03-a9b9-5cf52239035d",
+    "08e96058-e4e6-4a1e-9286-52b30d9ba9e2",
+    "0e4efc6d-addf-49bc-ad69-7035e250a835",
+    "0b22e782-bea1-422b-83a8-3d1c439e2550",
+    "09183427-1158-4412-9123-69abf152f6a7",
+    "12e27f35-b00e-4ff1-a613-6e3428b3acac"
+   ]
+  },
+  "cyclist_crosses": {
+   "sql": [
+    "0d83d5fd-c92d-42f6-b84d-8fc982392b6e",
+    "28800e5f-1d2a-484e-bde1-ca7dbc65040f",
+    "121fd152-5976-433a-acc1-278fcf4b5c47",
+    "0a8d6d78-703b-4aeb-b7d9-5c8bd8026f22",
+    "2962a9b0-61f7-48a2-a71e-f9a21ee015d2",
+    "13d18fe7-f6f0-4f4b-a7f2-78fa4b86db03",
+    "00351569-255c-433e-b97b-e2a844d1b6e0",
+    "14290df9-d863-4143-b01d-8078f65146e4",
+    "0952dda5-f712-4797-8d34-ba748912ca69",
+    "122f72e0-a3de-4b57-adb6-a677eb204d21"
+   ],
+   "bm25": [
+    "18b8e96d-3b0c-4a27-b6aa-ebb7b7f8fc13",
+    "22dd494f-a2ba-4963-8fb2-2271964d08c0",
+    "1cff4361-00fc-445c-bc2c-eddd7c3c233f",
+    "00170a57-eb8a-4947-8b7d-7b12af7af2db",
+    "00b87c67-701e-40e4-a1b7-002717d0a4e5",
+    "00bd1af3-e5a4-4042-b0dd-627f6cc66ee8",
+    "011f5450-0124-43f2-8374-9322c5f99c50",
+    "02aa936c-8c1a-4be9-97f2-76455b9351a7",
+    "0467d8fb-9727-4907-bad5-4dedcefb04a7",
+    "06938a52-155f-48eb-ac49-b89a16fe38f0"
+   ],
+   "dense": [
+    "1df083fe-111e-43c2-b92e-4c3c128fe6ab",
+    "0ada4ac8-826a-43f7-acf4-6b36ffeaf82d",
+    "222529d6-5372-4acd-a87e-fd2ed5f4f84e",
+    "065ac7fa-6164-4ddd-b95b-5a07d1235210",
+    "2417729e-eb55-4acc-a436-881a28650add",
+    "1a0ced23-4026-49ec-a6dc-afda8129f275",
+    "1eee29bd-2d41-40c3-b497-0c948105484a",
+    "01740590-deff-4fa8-928a-e77ad373acf9",
+    "27675b3f-7227-4f72-9c0a-198ca33c473c",
+    "26811d16-aaec-42b8-8814-81b71bf05966"
+   ],
+   "graph": [
+    "0d9f4884-285a-4cf9-8a85-65cf4726b0c9",
+    "1840e192-3297-4b88-9641-510b9bb2acc5",
+    "0a8d6d78-703b-4aeb-b7d9-5c8bd8026f22",
+    "241c06db-40c8-499c-a148-719a132ad83d",
+    "0bc0c3d8-32ad-419f-9bf4-f57f5c4e3c6d",
+    "1a61e990-1608-4c3a-8914-ca71f25debba",
+    "2962a9b0-61f7-48a2-a71e-f9a21ee015d2",
+    "1df083fe-111e-43c2-b92e-4c3c128fe6ab",
+    "1a0ced23-4026-49ec-a6dc-afda8129f275",
+    "00b2262d-bb33-4756-963e-4a5c87d8bd5d"
+   ],
+   "hybrid": [
+    "0d9f4884-285a-4cf9-8a85-65cf4726b0c9",
+    "0bc0c3d8-32ad-419f-9bf4-f57f5c4e3c6d",
+    "0a8d6d78-703b-4aeb-b7d9-5c8bd8026f22",
+    "02aa936c-8c1a-4be9-97f2-76455b9351a7",
+    "087c0ccb-093c-44a9-90f7-76a1f67d841e",
+    "11b01692-3d2e-447f-b4d3-ef8cb33c3fcf",
+    "0b81fdea-8b5d-4843-a649-2f49600afad0",
+    "1840e192-3297-4b88-9641-510b9bb2acc5",
+    "072701a5-4c7a-4d31-8250-3a72769071e7",
+    "00170a57-eb8a-4947-8b7d-7b12af7af2db"
+   ]
+  },
+  "left_turn_oncoming": {
+   "sql": [
+    "226913df-3f24-477c-9b97-748eb121eecd",
+    "0a4b8545-8455-4710-ad74-e5f9bc2e9209",
+    "27199b22-a266-462b-acc2-bfac2ae144da",
+    "0453822e-6641-4919-b303-9f023d9ba14f",
+    "1ad4b02c-8e52-4121-89d5-9aedd15560ad",
+    "083cd176-ae6f-42a5-b012-17fc390472d3",
+    "26521d82-e1b0-47ae-81bc-ec31d2302500",
+    "101f576d-3687-45e0-8d6c-976aa239b384",
+    "074d4f6b-e6c5-4730-a01f-000b363495d3",
+    "0d01e27b-be09-4795-9a2a-7d6745f2f478"
+   ],
+   "bm25": [
+    "0124a476-262a-4afc-b7b5-3f4d41b413a8",
+    "043b681e-fcf9-43cc-96c9-77416fe8e948",
+    "08d266a3-20d8-42a7-abb9-e458b3375419",
+    "093cb621-9b6a-42ac-91d4-3dec40ca877e",
+    "0a4b8bdc-710a-410f-9cf0-ece902c369f8",
+    "0b0e911b-24b3-4454-853f-0afa7a314d00",
+    "101f576d-3687-45e0-8d6c-976aa239b384",
+    "17007349-0ce4-4c37-92a5-455ea6b1e571",
+    "17d4662b-6577-46e6-a83e-574db866a103",
+    "187062b0-8613-46a7-8cbd-55cacabc679d"
+   ],
+   "dense": [
+    "27b84564-2156-4ac0-8adb-7090acb77b7f",
+    "16e98908-d80e-44fe-9c5d-6a0101646cc5",
+    "0563dead-5e96-4d59-852a-4a9efaa76123",
+    "099e8839-2911-43ae-93f0-0b442abd8d5f",
+    "13c27630-f1fb-401d-ae9e-bac3bb70f3ae",
+    "03ea387c-b884-43e0-a6b4-071120cd08a2",
+    "033e8dfd-8bd9-4a6d-b016-7238c2dfed7a",
+    "2225b49e-244f-41cb-8ded-66c290a7d572",
+    "0b61b267-e587-49c9-a065-2c73976e5143",
+    "058ff7f5-7ccb-4ca6-b406-e2e6a3e14ad0"
+   ],
+   "graph": [
+    "1d3ace43-0da8-45a8-a341-7c5da7fdc20f",
+    "08d266a3-20d8-42a7-abb9-e458b3375419",
+    "288216b6-0146-4b2b-9893-05a0dbd7dee9",
+    "17d4662b-6577-46e6-a83e-574db866a103",
+    "101f576d-3687-45e0-8d6c-976aa239b384",
+    "17007349-0ce4-4c37-92a5-455ea6b1e571",
+    "16e98908-d80e-44fe-9c5d-6a0101646cc5",
+    "16676af4-3114-43b5-b43b-fad7ace208ee",
+    "187062b0-8613-46a7-8cbd-55cacabc679d",
+    "093cb621-9b6a-42ac-91d4-3dec40ca877e"
+   ],
+   "hybrid": [
+    "08d266a3-20d8-42a7-abb9-e458b3375419",
+    "101f576d-3687-45e0-8d6c-976aa239b384",
+    "17d4662b-6577-46e6-a83e-574db866a103",
+    "1d3ace43-0da8-45a8-a341-7c5da7fdc20f",
+    "17007349-0ce4-4c37-92a5-455ea6b1e571",
+    "043b681e-fcf9-43cc-96c9-77416fe8e948",
+    "288216b6-0146-4b2b-9893-05a0dbd7dee9",
+    "0a4b8bdc-710a-410f-9cf0-ece902c369f8",
+    "0b0e911b-24b3-4454-853f-0afa7a314d00",
+    "190f3877-2341-4826-8965-8894b721d803"
+   ]
+  },
+  "right_turn_pedestrian": {
+   "sql": [
+    "0c1dc681-6f47-43cb-af12-1abade490d9a",
+    "277d6b97-ee8a-487b-9f25-027415b08e12",
+    "1f573e46-a456-45f7-b6bb-699926cec5d5",
+    "07bd4896-8921-44eb-82d4-423056ab6446",
+    "18730a8b-cf83-4cb6-ab79-414096255b2d",
+    "0a31b1be-cf10-47d9-b548-1f1efaf56d1f",
+    "052f75e7-667f-41e1-8a5a-7bb61e7fda7d",
+    "2320ffac-41e5-4b72-857f-1c8656ccaba2",
+    "0d7453f3-62f4-4554-ba2e-4ea090ff76c9",
+    "0c7fb7de-11cb-4889-9e9b-de402a5551be"
+   ],
+   "bm25": [
+    "15e41264-d0a4-4a1e-9bb7-6483f5db81b9",
+    "1f573e46-a456-45f7-b6bb-699926cec5d5",
+    "22dd7a6c-fd30-473f-b5dd-d59da57c0bba",
+    "1edea06e-3db1-4feb-b687-ad92cbceb45f",
+    "28bd4126-351b-42a3-a119-d8315436eadf",
+    "1cff4361-00fc-445c-bc2c-eddd7c3c233f",
+    "2184cd59-c00b-4ee0-9c6b-a484bb574695",
+    "04e8e751-f9c7-4058-80d5-e1f050485b1e",
+    "26cc098f-dcf9-41a3-9789-778fedea9e64",
+    "00170a57-eb8a-4947-8b7d-7b12af7af2db"
+   ],
+   "dense": [
+    "22dd7a6c-fd30-473f-b5dd-d59da57c0bba",
+    "15e41264-d0a4-4a1e-9bb7-6483f5db81b9",
+    "2184cd59-c00b-4ee0-9c6b-a484bb574695",
+    "22def9f9-09e2-42ce-a630-4e0028e606b8",
+    "27f94b9b-c8e1-4604-9330-25e098392bd7",
+    "1e03ec64-508d-43a8-bf88-edf2656e0865",
+    "02bd8f8c-e552-42d4-a23c-8d9d2e153b7b",
+    "0650f504-c53a-455a-87f7-af13726a32d1",
+    "146342ee-8966-48e7-ae31-4cf7d3404774",
+    "0d176721-4cab-4a56-bd9f-b65938c5fcb8"
+   ],
+   "graph": [
+    "22dd7a6c-fd30-473f-b5dd-d59da57c0bba",
+    "15e41264-d0a4-4a1e-9bb7-6483f5db81b9"
+   ],
+   "hybrid": [
+    "22dd7a6c-fd30-473f-b5dd-d59da57c0bba",
+    "15e41264-d0a4-4a1e-9bb7-6483f5db81b9",
+    "2184cd59-c00b-4ee0-9c6b-a484bb574695",
+    "00bd1af3-e5a4-4042-b0dd-627f6cc66ee8",
+    "0a09b183-3553-4c85-9a12-976409e4aeab",
+    "0b22e782-bea1-422b-83a8-3d1c439e2550",
+    "0b6a66a8-c061-422c-b6eb-e8155d210182",
+    "09aeac1b-6b13-48fa-b45c-562393d9fdfe",
+    "0b73d8a2-31c3-43f1-bcff-f80401b09afc",
+    "0ea8262f-451c-4f9d-a078-4242d619877a"
+   ]
+  },
+  "stops_for_pedestrian": {
+   "sql": [
+    "15701eb4-012c-49f6-a65a-70f5551af52e",
+    "0effc1ae-3969-4621-94f2-a210271851a3",
+    "208e8669-f6a3-4fd8-8979-36bf3b04721f",
+    "072701a5-4c7a-4d31-8250-3a72769071e7",
+    "11d435bf-0240-4ef5-b854-39ce3116ce21",
+    "28c5b1c4-e3cb-4255-ae3f-071ff1e88564",
+    "1116599a-31bb-4b62-a4dd-4eb6b628fb74",
+    "2848dc5f-4a4c-4462-9d49-b8bea05854a9",
+    "24bf13fe-c61b-43e1-b909-0417167ef3c3",
+    "277d6b97-ee8a-487b-9f25-027415b08e12"
+   ],
+   "bm25": [
+    "0ebc8108-d769-4fea-8f8d-70fa570d2738",
+    "1215b952-8802-488d-8f72-69f208275f14",
+    "1f555b0f-c279-4aa7-bcf0-087692629142",
+    "14f9edb7-b676-4886-8882-3de67bf1af78",
+    "17781f5b-1592-45b9-b988-7147b43b3a26",
+    "105fea52-8a39-4cbb-89b9-f6820032e325",
+    "178cda8b-242c-4bc6-b6fd-d5bf6ed5db4e",
+    "15f27aee-96ce-468b-a17a-678fdd8b1356",
+    "287ee1b7-1a9c-4e9b-b7c5-f43c7a49d21b",
+    "134cd159-4384-4f2c-b212-d66fc94d38c4"
+   ],
+   "dense": [
+    "0d176721-4cab-4a56-bd9f-b65938c5fcb8",
+    "22def9f9-09e2-42ce-a630-4e0028e606b8",
+    "0d357f04-02f5-40e1-95bf-04fedc364bee",
+    "0d1bff5c-de65-45e2-a18b-af328b9acfa6",
+    "0650f504-c53a-455a-87f7-af13726a32d1",
+    "1e03ec64-508d-43a8-bf88-edf2656e0865",
+    "27f94b9b-c8e1-4604-9330-25e098392bd7",
+    "02bd8f8c-e552-42d4-a23c-8d9d2e153b7b",
+    "23685bb5-23bc-485f-87a2-cfb194664a69",
+    "146342ee-8966-48e7-ae31-4cf7d3404774"
+   ],
+   "graph": [
+    "02bd8f8c-e552-42d4-a23c-8d9d2e153b7b",
+    "0650f504-c53a-455a-87f7-af13726a32d1",
+    "0d1bff5c-de65-45e2-a18b-af328b9acfa6",
+    "28b8606f-62e0-4fb1-9376-c70c9927c2a2",
+    "26cc098f-dcf9-41a3-9789-778fedea9e64",
+    "162aa606-5de5-40a6-b955-426315d412c0",
+    "25e23f5e-3d72-49f2-b0b6-dcf7f9d21009",
+    "22def9f9-09e2-42ce-a630-4e0028e606b8",
+    "26732804-c5fb-4df9-ac96-07c4d2e0e8a1",
+    "162ded54-43e8-4b62-9a4b-c0bc7d27aa4e"
+   ],
+   "hybrid": [
+    "0650f504-c53a-455a-87f7-af13726a32d1",
+    "0d1bff5c-de65-45e2-a18b-af328b9acfa6",
+    "02bd8f8c-e552-42d4-a23c-8d9d2e153b7b",
+    "22def9f9-09e2-42ce-a630-4e0028e606b8",
+    "162aa606-5de5-40a6-b955-426315d412c0",
+    "28b8606f-62e0-4fb1-9376-c70c9927c2a2",
+    "162ded54-43e8-4b62-9a4b-c0bc7d27aa4e",
+    "26732804-c5fb-4df9-ac96-07c4d2e0e8a1",
+    "25e23f5e-3d72-49f2-b0b6-dcf7f9d21009",
+    "04542005-8f8c-4c29-9bed-a45ccca4dfc9"
+   ]
+  },
+  "cut_in_then_brakes": {
+   "sql": [
+    "2108e14f-0029-4522-8b51-7ec268d68080",
+    "1ef7a67c-af2d-4056-bfc1-d9f2c9da14a1",
+    "10769419-0b96-4799-8ee4-eb834662de56",
+    "1d2ffbb6-4834-4914-abf2-b2d63aa147fb",
+    "17e0e812-5511-4729-8072-167d44f332c9",
+    "147517ed-d8c2-43ad-ba07-6fe012a741be",
+    "1de150dc-d755-4a53-9831-b500bf652324",
+    "23e97c91-2231-4843-bbf3-74d2f02de334",
+    "26793173-b4d5-48e5-ae4f-a82289cddfce",
+    "1c1df18f-608f-4679-8d81-563e73c67dfb"
+   ],
+   "bm25": [
+    "0b299d37-6354-4840-9886-b2607f5fa5d6",
+    "130b45cd-3205-469d-849b-ab4f29cb50be",
+    "04e8e751-f9c7-4058-80d5-e1f050485b1e",
+    "26cc098f-dcf9-41a3-9789-778fedea9e64",
+    "02bd8f8c-e552-42d4-a23c-8d9d2e153b7b",
+    "0650f504-c53a-455a-87f7-af13726a32d1",
+    "065ac7fa-6164-4ddd-b95b-5a07d1235210",
+    "0ada4ac8-826a-43f7-acf4-6b36ffeaf82d",
+    "0d176721-4cab-4a56-bd9f-b65938c5fcb8",
+    "0d1bff5c-de65-45e2-a18b-af328b9acfa6"
+   ],
+   "dense": [
+    "05d3d922-51b6-4ed3-a66e-aaef80f9645d",
+    "14f9edb7-b676-4886-8882-3de67bf1af78",
+    "17781f5b-1592-45b9-b988-7147b43b3a26",
+    "29bd4ed6-914c-4dbf-90ce-e8c9ec13b08e",
+    "15ac0420-4fc4-47d0-a794-ca4fbd438768",
+    "14d71ff4-1e23-42f7-9b6a-998479b406dd",
+    "28f72448-cd64-48f3-a69e-347ba090a309",
+    "290b74c4-d82b-4d8a-ac0e-692cedb52ffd",
+    "141a32b6-b14c-4e72-bc01-36599c8af78d",
+    "1a4a09be-e518-4855-bca3-607c1e5ac036"
+   ],
+   "graph": [
+    "02491617-bad6-4ad0-aead-e8cabc6bb48c",
+    "0b9d12eb-ad74-4e0b-bddf-a4357a385553",
+    "20c3401d-04df-44f1-948e-2596f517e550",
+    "22de37dc-b6b8-40c6-8f5b-e45a66e046f4",
+    "0bb7e23a-3e1f-4317-affd-32eda870f0f7"
+   ],
+   "hybrid": [
+    "02491617-bad6-4ad0-aead-e8cabc6bb48c",
+    "22de37dc-b6b8-40c6-8f5b-e45a66e046f4",
+    "05d3d922-51b6-4ed3-a66e-aaef80f9645d",
+    "0b299d37-6354-4840-9886-b2607f5fa5d6",
+    "14f9edb7-b676-4886-8882-3de67bf1af78",
+    "130b45cd-3205-469d-849b-ab4f29cb50be",
+    "0b9d12eb-ad74-4e0b-bddf-a4357a385553",
+    "17781f5b-1592-45b9-b988-7147b43b3a26",
+    "04e8e751-f9c7-4058-80d5-e1f050485b1e",
+    "20c3401d-04df-44f1-948e-2596f517e550"
+   ]
+  }
+ },
+ "random_scenes": [
+  "0de6e5b5-d8b1-43a0-94b3-cc167b5e8bd3",
+  "28b603c0-7f4b-46f7-b4f0-f3af7e8f5d74",
+  "06d21a0d-0d91-4e0c-9c5a-37b60fc53579",
+  "111075a9-907b-4d90-94f6-f92f70e9479b",
+  "1be6b557-9e5e-49da-a41a-a7e6d016bcd5",
+  "02538229-02ca-487c-842a-20a60c8767b5",
+  "037a7f53-8430-447f-8fd7-cb26536c4c78",
+  "231e3808-a4e8-4cc0-adfd-0c73fc6f63cd",
+  "1709fd5c-4328-487d-af07-e051f5e8aeb4",
+  "04657af7-1b29-4831-ad15-4602bf931ca8",
+  "0fe96f0a-4d73-445f-b87e-af478899b404",
+  "18c86913-42c4-427b-b5ad-47267bd7f397",
+  "02c22132-7ab8-4b93-9925-cc5bc1759061",
+  "26dceaa8-3fb0-4ae5-a459-4a35a6bd3cdd",
+  "15cd9040-f30f-43b8-9fa0-dc371cf79402",
+  "09559830-1810-4b63-897e-4766bc8a20bf",
+  "01d2eaa8-9188-4346-afaa-0a8fc55f76e2",
+  "040320ad-b3cc-4cbf-b9b8-e74267c84ec0",
+  "12e8d861-eac5-481d-9087-cd36e8cd0c18",
+  "1220ae26-c39b-40ba-a4b3-e98b3f82b4c9",
+  "03467aa3-7094-4b5c-83fc-d7eac8e3bd4f",
+  "0a8dd03b-02cf-4d7b-ae7f-c9e65ad3c900",
+  "0433b812-37b0-401b-b114-5a2400c977b2",
+  "17a0182e-395f-4758-987d-5fa41d77dfb0",
+  "126a3288-28c7-44c5-a997-b9076fdb7ec2",
+  "02de1808-f374-41ce-84cb-a311dd8ac17c",
+  "234dcb6c-570e-4817-aba2-a157e9aecb91",
+  "181d64c7-763f-458f-b8e0-3e44057b8f04",
+  "05a210b2-ba61-4ccf-85b0-af508d8e670a",
+  "28b09c48-f9dd-4402-859d-6ff78e094992"
+ ],
+ "latency": {
+  "sql": {
+   "p50_ms": 0.27,
+   "p95_ms": 0.39,
+   "p99_ms": 0.41
+  },
+  "bm25": {
+   "p50_ms": 3.74,
+   "p95_ms": 4.8,
+   "p99_ms": 4.84
+  },
+  "dense": {
+   "p50_ms": 6.49,
+   "p95_ms": 7.56,
+   "p99_ms": 8.22
+  },
+  "graph": {
+   "p50_ms": 0.12,
+   "p95_ms": 0.36,
+   "p99_ms": 0.38
+  },
+  "hybrid": {
+   "p50_ms": 10.92,
+   "p95_ms": 12.59,
+   "p99_ms": 14.41
+  }
+ }
+}

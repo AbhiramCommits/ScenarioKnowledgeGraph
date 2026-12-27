@@ -1,186 +1,95 @@
 # ScenarioKnowledgeGraph
 
-Bi-temporal scenario knowledge graph for autonomous driving: converts raw multi-agent logs into structured scenarios with semantic relations, indexes them with hybrid retrieval (graph + dense vectors + BM25), and provides a benchmark against SQL tabular baselines.
+I turn driving logs into a graph of what happened (who cut in, who crossed, who braked) and search it for scenes.
+The data is 4,000 real 11-second scenarios from the Argoverse 2 motion forecasting validation set.
+I compare graph patterns with keyword search, sentence embeddings, a mix of all three, and plain SQL.
 
-## What It Does
-
-1. **Synthetic Data Generation**: Creates 10,000 realistic multi-agent driving scenarios (Argoverse 2 style) with 8 labeled behavior types.
-2. **Semantic Extraction**: Spark job extracts typed entities (Scenario, Agent, Lane, TrafficControl) and timestamped relations (TRAVELS_ON_LANE, CUTS_IN, NEAR_MISS, etc.) from raw logs.
-3. **Bi-Temporal Graph**: Stores world-time and system-time versioning for scenarios. Supports as-of queries and retraction semantics.
-4. **Hybrid Retrieval**: Fuses graph traversal (motif search), dense scenario embeddings (L2 distance), and sparse BM25 keyword search via reciprocal rank fusion.
-5. **Baselines**: SQL tabular indexing and retrieval for quality/latency comparison.
-6. **Benchmark**: Retrieval metrics (P@k, R@k, MRR, nDCG) and latency profiles (p50/p95/p99) on 10k scenarios.
-
-## Architecture
-
-```
-Raw Logs (Parquet)
-       |
-       v
-   Generator
-       |
-       v
-Semantic Extraction (Spark)
-  - AgentTrack parsing
-  - Kinematic feature computation (C++/NumPy)
-  - Relation labeling (CUTS_IN, NEAR_MISS, etc.)
-       |
-       v
-Typed Entity Nodes + Timestamped Edges (Parquet)
-       |
-       v
-Graph Loading (MemoryGraphStore | Neo4j)
-       |
-       v
-Retrieval Index Building
-  - Scenario Embeddings (kinematics → 4-dim L2-normalized)
-  - Dense: DenseIndex (L2 distance search)
-  - Sparse: BM25 + fallback substring matching
-  - Graph: Motif search (k-hop, pattern matching)
-       |
-       v
-HybridRetriever (RRF fusion)
-       |
-       v
-Metrics + Latency Benchmark
-```
-
-## Installation
-
-**Requirements**: Python 3.11, Linux/macOS, Docker (optional for Neo4j)
-
-```bash
-git clone <repo> && cd ScenarioKnowledgeGraph
-python -m venv .venv && source .venv/bin/activate
-pip install -e .
-```
-
-**With Neo4j** (optional):
-```bash
-docker compose up neo4j
-export NEO4J_URI=bolt://localhost:7687
-```
-
-## Usage
-
-### Generate Synthetic Corpus
-```bash
-python -m skg.logs.generator --n 10000 --out data/raw --seed 7
-# Output: data/raw/scenarios/*.parquet (2.75M track points, 10k scenarios)
-```
-
-### Extract Semantics
-```bash
-python -m skg.extract.spark_job --in data/raw --out data/graph
-# Output: data/graph/{nodes,edges}/*.parquet, stats.json
-# Spark extraction: 116k rows/sec on default config
-```
-
-### Load Graph
-```bash
-from skg.graph import MemoryGraphStore
-from skg.graph.loader import load_graph_from_parquet
-store = MemoryGraphStore()
-load_graph_from_parquet(store, "data/graph")
-print(store.stats())  # 105k nodes, 100k edges
-```
-
-### Build Retrieval Index
-```bash
-import pandas as pd
-from skg.retrieval import HybridRetriever
-from skg.retrieval.embed import embed_scenarios
-from skg.retrieval.dense import DenseIndex
-from skg.retrieval.sparse import SparseIndex
-
-summary = pd.read_parquet("data/raw/scenario_summary.parquet")
-embeddings = embed_scenarios(summary)
-dense = DenseIndex(embeddings)
-sparse = SparseIndex(summary["description"].tolist())
-
-retriever = HybridRetriever(summary, dense, sparse, store)
-results = retriever.search("cut-in with TTC", k=10)
-# results: [{"scenario_id": "...", "behavior_label": "...", "score": ...}]
-```
-
-### Run Benchmark
-```bash
-python scripts/run_full_benchmark.py
-# Outputs: data/results/benchmark.json
-```
-
-### Run Tests
-```bash
-make test     # All tests (geometry, extraction, graph, retrieval)
-make smoke    # 200-scenario smoke test
-make bench    # Full 10k-scenario benchmark
-```
+Measured on a 4-CPU GitHub Actions runner (Intel Xeon 6975P-C), no GPU.
 
 ## Results
 
-**Corpus**: 10,000 scenarios, 2.75M track points, 105k entity nodes, 100k timestamped edges
+Eight searches such as "a car moves in front of the ego from the side and then slows down hard". Average over the eight, top 5 results:
 
-**Extraction** (Spark, local[8]):
-- Wall-clock: 23.65s
-- Throughput: 116k rows/sec
-- Nodes: 10k Scenarios + 55k Agents + 30k Lanes + 10k Controls
-- Edges: 100k (TRAVELS_ON_LANE, APPROACHES, NEAR_MISS by kinematic thresholds)
+| Method | P@5 | MRR | nDCG@5 | p50 ms | p95 ms |
+|---|---|---|---|---|---|
+| SQL on per-scene statistics | 0.125 | 0.285 | 0.135 | 0.27 | 0.39 |
+| BM25 on descriptions | 0.300 | 0.469 | 0.348 | 3.74 | 4.80 |
+| MiniLM embeddings | 0.425 | 0.625 | 0.486 | 6.49 | 7.56 |
+| Graph pattern | **0.725** | **0.917** | **0.808** | 0.12 | 0.36 |
+| Hybrid (BM25 + MiniLM + graph) | 0.600 | 0.854 | 0.700 | 10.92 | 12.59 |
 
-**Retrieval Latency** (10 queries × 10 runs each, warm):
-| Query | p50 ms | p95 ms | p99 ms |
-|-------|--------|--------|--------|
-| cut-in with TTC | 4.4 | 17.3 | 20.1 |
-| unprotected left turn | 4.0 | 10.1 | 12.5 |
-| pedestrian crossing | 5.5 | 12.9 | 15.6 |
-| lead vehicle braking | 4.5 | 16.9 | 19.9 |
-| merge conflict | 3.3 | 10.6 | 11.0 |
+- The graph wins where order or identity matters. For "cuts in, then the same car brakes" it scores 0.6 and both text searches score 0.
+- Mixing in the text searches made the graph worse on average, not better.
+- None of 15 random scenes matched any of the eight searches.
 
-**Backends Used**:
-- Geometry: NumPy fallback (C++ pybind11 extension not built; would need `cmake`)
-- Dense search: Pure NumPy L2 distance (FAISS not installed; CPU-only)
-- Graph store: NetworkX in-memory (Neo4j optional; doccker-compose config provided)
-- Sparse search: rank_bm25 with substring fallback
+The comparison favours the graph: it gets a pattern I wrote for each search, while the text searches get only the sentence.
 
-**Hybrid Retrieval**: RRF fusion of dense + sparse + graph legs achieves ~4-5ms p50 latency on 10k corpus.
+**Are the events right?** I drew 10 random events of each of five types and checked them against plots:
 
-## Key Design Decisions
+| Event | Correct |
+|---|---|
+| A person or bike crosses | 10/10 |
+| The car ahead brakes | 9/10 |
+| Oncoming traffic at a left turn | 6/10 |
+| A car cuts in | 4/10 |
+| Near miss | 3/10 |
 
-1. **Bi-Temporal Edges**: `valid_from/valid_to` (world time) + `ingested_at/retracted_at` (system time) enable scenario recovery at past ingestion points and safe schema migration.
+Most false cut-ins are the ego changing lane or joining a road behind another car. Most false near misses are parked or oncoming cars on a bend.
 
-2. **Fallback Implementations**: C++/FAISS/PyTorch unavailable → automatic NumPy/NetworkX/substring equivalents. Backend state reported in benchmark output.
+**Size.** 8.4M track points became 300,207 nodes and 222,979 edges in 339 s with Spark (24,678 rows/s).
 
-3. **RRF Fusion**: Simple, interpretable weighting; supports leg subsets for ablation (dense-only, sparse-only, graph-only, any combination).
+All numbers are in [`results/av2`](results/av2).
 
-4. **Kinematic Features**: Computed once during extraction; indexed for fast retrieval. TTC, min gap, closing rate, lateral offset from centerline.
+## How it works
 
-5. **Synthetic Labels**: Behavior drawn from 8-type taxonomy; descriptions templated with real kinematics (speeds, gaps, TTC) so BM25 queries are meaningful.
+1. `skg/logs/av2.py` downloads the scenarios and puts every road user on a lane.
+2. `skg/extract/events.py` measures everyone along the path the ego drove and writes events with start and end times.
+3. `skg/graph` keeps the graph in memory. Edges also store when they were added or withdrawn, so I can ask what the graph said at an earlier time.
+4. `skg/retrieval` runs the searches and mixes them with reciprocal rank fusion.
+
+Speeds in the raw files fall to zero at both ends of a track. That gave me 1,502 stops, most of them false. Dropping half a second from each end left 608.
+
+## What is checked and what is not
+
+Checked:
+- 274 relevance judgements covering 147 scenes, and 50 events. An AI model made them by looking at top-down plots. No person has checked them.
+- Every top-5 result of every method was judged, so no score rests on an unseen scene.
+- The first plots showed 28 m ahead. Most scenes judged "no" were looked at again with 60 m, which turned seven into "yes".
+
+Not checked:
+- Recall. I don't know how many matching scenes the searches missed.
+- Neo4j or any other graph database. Only the in-memory store exists.
+- The C++ geometry module in `cpp/`. The pipeline doesn't use it.
+
+## Run it
+
+Python 3.11 and Java 17.
+
+```bash
+pip install -e ".[dev,text,plots]"
+make test
+make av2      # download 4,000 scenarios and build the graph
+make bench    # run the searches
+python scripts/score_av2.py
+python scripts/plot_scenes.py out.png --ahead=60 <scenario_id>
+```
+
+`make smoke` runs the pipeline on generated scenes. Those are only for testing.
 
 ## Limitations
 
-- **Synthetic Data**: 10k scenarios ≠ real Argoverse 2 / nuScenes distribution. Trajectories generated from simple kinematic patterns, not learning-based models.
-- **Scale**: Spark extraction on single machine. Cluster deployment would be straightforward (same code, different Spark config).
-- **GNN Baseline**: Placeholder only (I have not trained a PyTorch Geometric link-prediction model).
-- **Learned Fusion**: RRF weights fixed; could be learned from ranking losses.
+- Eight searches is a small set, and I wrote both the searches and the event rules.
+- The text searches read descriptions generated from the same events, so a wrong event hurts every method except SQL.
+- SQL only sees one row of statistics per scene.
+- Two patterns match fewer than 10 of the 4,000 scenes.
+- Argoverse 2 is CC BY-NC-SA 4.0. I don't include its tracks, maps or plots here.
+- Benchmark numbers in earlier versions of this README came from generated scenes and should be ignored.
 
-## Roadmap
+## What I learned
 
-1. **Real Data**: Integrate Argoverse 2 / nuScenes / Lyft Level 5 native loaders.
-2. **Learned Fusion**: LambdaMART or pointwise NN fusion.
-3. **Graph-RAG Agent**: Use hybrid retriever as memory for LLM-guided scenario analysis.
-4. **Cluster Scaling**: Spark on Dataproc / EMR, Neo4j on managed Aura, FAISS on GPU.
-5. **Web UI**: Flask / React dashboard for scenario search & graph exploration.
-
-## Citation
-
-If you use this codebase, cite:
-```
-@software{skg2026,
-  title={ScenarioKnowledgeGraph: Bi-Temporal Driving Scenario Knowledge Graph},
-  author={Anonymous},
-  year={2026},
-  url={https://github.com/...}
-}
-```
+- TODO
+- TODO
+- TODO
 
 ## License
 

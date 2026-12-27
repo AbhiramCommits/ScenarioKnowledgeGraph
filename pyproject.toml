@@ -14,7 +14,13 @@ dependencies = [
     "pyspark>=3.4",
     "pybind11>=2.10",
     "networkx>=3.0",
+    "rank-bm25>=0.2.2",
 ]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-cov", "ruff", "black", "mypy"]
+text = ["sentence-transformers>=2.2.2"]
+plots = ["matplotlib"]
 
 [tool.black]
 line-length = 120

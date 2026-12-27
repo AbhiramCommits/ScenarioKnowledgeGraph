@@ -51,7 +51,7 @@ def test_node_invariants(small_corpus: str) -> None:
 
         # Scenarios
         assert "scenario_id" in scenarios.columns
-        assert "behavior_label" in scenarios.columns
+        assert scenarios["description"].str.len().min() > 0
         assert len(scenarios) == 5
 
         # Agents

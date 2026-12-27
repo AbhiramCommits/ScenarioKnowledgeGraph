@@ -1,0 +1,37 @@
+name: real-av2
+
+# Builds the graph from 4,000 real Argoverse 2 scenarios and runs the search
+# benchmark. Started by hand.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      SKG_SPARK_MEMORY: 6g
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - run: |
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q -e ".[dev,text]"
+      - run: make av2
+      - run: make bench
+      - run: |
+          lscpu | grep -E '^(Model name|CPU\(s\))' > results/av2/machine.txt
+          pip freeze | grep -iE '^(pyspark|sentence-transformers|numpy|pandas)=' >> results/av2/machine.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: av2
+          path: results/av2/

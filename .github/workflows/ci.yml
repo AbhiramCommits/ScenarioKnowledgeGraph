@@ -24,9 +24,9 @@ jobs:
           pip install -e .[dev]
           pip install pytest pytest-cov ruff black mypy
       - name: Lint with ruff
-        run: ruff check skg tests
+        run: ruff check skg tests scripts
       - name: Format check with black
-        run: black --check skg tests
+        run: black --check skg tests scripts
       - name: Type check with mypy
         run: mypy skg --ignore-missing-imports || true
       - name: Run tests

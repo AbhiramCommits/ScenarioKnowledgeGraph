@@ -14,6 +14,7 @@ class MemoryGraphStore(GraphStore):
         """Initialize."""
         self.graph = nx.MultiDiGraph()
         self.nodes_by_type: dict[str, set[str]] = {}
+        self.edges_by_type: dict[str, list[tuple[str, str, dict[str, Any]]]] = {}
 
     def upsert_node(self, node_id: str, node_type: str, properties: dict[str, Any]) -> None:
         """Upsert a node."""
@@ -41,34 +42,43 @@ class MemoryGraphStore(GraphStore):
         if dst_id not in self.graph:
             self.upsert_node(dst_id, dst_type, {})
 
-        self.graph.add_edge(src_id, dst_id, rel_type=rel_type, **properties)
+        key = self.graph.add_edge(src_id, dst_id, rel_type=rel_type, **properties)
+        self.edges_by_type.setdefault(rel_type, []).append((src_id, dst_id, self.graph[src_id][dst_id][key]))
 
     def motif_search(
         self, pattern: str, params: dict[str, Any] | None = None, limit: int = 100
     ) -> list[dict[str, Any]]:
-        """Simple motif search over in-memory graph."""
-        results = []
+        """Edges whose relation type is named in ``pattern``."""
+        for rel_type in self.edges_by_type:
+            if rel_type in pattern:
+                return [{"src": s, "dst": d, "type": rel_type} for s, d, _ in self.edges(rel_type)[:limit]]
+        return []
 
-        # Extract motif type from pattern string
-        target_rel = None
-        if "NEAR_MISS" in pattern:
-            target_rel = "NEAR_MISS"
-        elif "TRAVELS_ON_LANE" in pattern:
-            target_rel = "TRAVELS_ON_LANE"
-        elif "CUTS_IN" in pattern:
-            target_rel = "CUTS_IN"
-        elif "APPROACHES" in pattern:
-            target_rel = "APPROACHES"
+    def edges(self, rel_type: str, known_at: str | None = None) -> list[tuple[str, str, dict[str, Any]]]:
+        """Edges of one type, as (source, target, properties).
 
-        if target_rel:
-            # Find edges matching the target relation type
-            for src, dst, _key, data in self.graph.out_edges(keys=True, data=True):
-                if data.get("rel_type") == target_rel:
-                    results.append({"src": src, "dst": dst, "type": target_rel})
-                    if len(results) >= limit:
-                        break
+        By default these are the edges believed now. ``known_at`` (an ISO
+        timestamp) asks what the graph said at that moment instead.
+        """
+        found = []
+        for src, dst, props in self.edges_by_type.get(rel_type, []):
+            retracted = props.get("retracted_at")
+            if known_at is None:
+                visible = retracted is None
+            else:
+                visible = props.get("ingested_at", "") <= known_at and (retracted is None or retracted > known_at)
+            if visible:
+                found.append((src, dst, props))
+        return found
 
-        return results
+    def retract(self, src_id: str, rel_type: str, dst_id: str, at: str) -> int:
+        """Mark matching edges as withdrawn without deleting them."""
+        count = 0
+        for src, dst, props in self.edges(rel_type):
+            if src == src_id and dst == dst_id:
+                props["retracted_at"] = at
+                count += 1
+        return count
 
     def k_hop_neighbors(self, node_id: str, k: int = 2) -> list[tuple[str, str, int]]:
         """Get k-hop neighbors."""
@@ -124,3 +134,4 @@ class MemoryGraphStore(GraphStore):
         """Clear all data."""
         self.graph.clear()
         self.nodes_by_type.clear()
+        self.edges_by_type.clear()
