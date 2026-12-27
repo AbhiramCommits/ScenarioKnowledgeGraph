@@ -1,0 +1,105 @@
+{
+  "overall": {
+    "sql": {
+      "P@5": 0.125,
+      "MRR": 0.285,
+      "nDCG@5": 0.135
+    },
+    "bm25": {
+      "P@5": 0.3,
+      "MRR": 0.469,
+      "nDCG@5": 0.348
+    },
+    "dense": {
+      "P@5": 0.425,
+      "MRR": 0.625,
+      "nDCG@5": 0.486
+    },
+    "graph": {
+      "P@5": 0.725,
+      "MRR": 0.917,
+      "nDCG@5": 0.808
+    },
+    "hybrid": {
+      "P@5": 0.6,
+      "MRR": 0.854,
+      "nDCG@5": 0.7
+    }
+  },
+  "precision_at_5_by_query": {
+    "cut_in": {
+      "sql": 0.2,
+      "bm25": 0.2,
+      "dense": 0.0,
+      "graph": 0.4,
+      "hybrid": 0.4,
+      "random": 0.0
+    },
+    "lead_brakes": {
+      "sql": 0.2,
+      "bm25": 0.0,
+      "dense": 0.0,
+      "graph": 1.0,
+      "hybrid": 0.2,
+      "random": 0.0
+    },
+    "pedestrian_crosses": {
+      "sql": 0.0,
+      "bm25": 0.6,
+      "dense": 1.0,
+      "graph": 1.0,
+      "hybrid": 1.0,
+      "random": 0.0
+    },
+    "cyclist_crosses": {
+      "sql": 0.2,
+      "bm25": 0.2,
+      "dense": 0.8,
+      "graph": 0.8,
+      "hybrid": 0.6,
+      "random": 0.0
+    },
+    "left_turn_oncoming": {
+      "sql": 0.2,
+      "bm25": 1.0,
+      "dense": 0.2,
+      "graph": 0.8,
+      "hybrid": 1.0,
+      "random": 0.0
+    },
+    "right_turn_pedestrian": {
+      "sql": 0.2,
+      "bm25": 0.4,
+      "dense": 0.4,
+      "graph": 0.4,
+      "hybrid": 0.4,
+      "random": 0.0
+    },
+    "stops_for_pedestrian": {
+      "sql": 0.0,
+      "bm25": 0.0,
+      "dense": 1.0,
+      "graph": 0.8,
+      "hybrid": 0.8,
+      "random": 0.0
+    },
+    "cut_in_then_brakes": {
+      "sql": 0.0,
+      "bm25": 0.0,
+      "dense": 0.0,
+      "graph": 0.6,
+      "hybrid": 0.4,
+      "random": 0.0
+    }
+  },
+  "scenes_judged": 147,
+  "judgements": 274,
+  "events_correct": {
+    "BRAKES": "9/10",
+    "CROSSES": "10/10",
+    "CUTS_IN": "4/10",
+    "NEAR_MISS": "3/10",
+    "ONCOMING_AT_TURN": "6/10"
+  },
+  "events_correct_total": "32/50"
+}

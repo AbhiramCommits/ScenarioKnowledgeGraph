@@ -4,9 +4,6 @@ name: real-av2
 # benchmark. Started by hand.
 on:
   workflow_dispatch:
-  push:
-    branches: ["feat/real-av2"]
-    paths: [".github/workflows/real-av2.yml", "skg/**", "scripts/benchmark_av2.py"]
 
 permissions:
   contents: read

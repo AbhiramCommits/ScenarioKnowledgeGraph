@@ -73,7 +73,7 @@ def test_sql_filters_run(summary: pd.DataFrame) -> None:
 
 def test_metrics() -> None:
     scores = compute_metrics(["a", "x", "b"], {"a", "b", "c"})
-    assert scores["P@10"] == 0.2
+    assert scores["P@5"] == 0.4
     assert scores["MRR"] == 1.0
-    assert scores["nDCG@10"] == pytest.approx((1 + 0.5) / (1 + 0.6309 + 0.5), abs=1e-3)
-    assert compute_metrics([], {"a"})["nDCG@10"] == 0.0
+    assert scores["nDCG@5"] == pytest.approx((1 + 0.5) / (1 + 0.6309 + 0.5), abs=1e-3)
+    assert compute_metrics([], {"a"})["nDCG@5"] == 0.0

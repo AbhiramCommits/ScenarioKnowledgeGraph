@@ -24,7 +24,7 @@ MOMENTS = 6
 SIZES = {"VEHICLE": (4.5, 2.0), "PEDESTRIAN": (0.9, 0.9), "CYCLIST": (1.8, 0.8), "EGO": (4.9, 2.0)}
 
 
-def draw(target: str, label: str, axes: np.ndarray) -> None:
+def draw(target: str, label: str, axes: np.ndarray, ahead: int) -> None:
     scenario_id, marked, first, last = target.split(":") if ":" in target else (target, "", "500", "10400")
     raw, lane_map = fetch(scenario_id)
     tracks = to_tracks(raw, lane_map)
@@ -45,7 +45,7 @@ def draw(target: str, label: str, axes: np.ndarray) -> None:
         ax.plot(*path.T, color="red", lw=0.8, ls=":")
         for row in tracks[tracks["timestamp_ms"] == when].itertuples():
             x, y = spin @ (np.array([row.x, row.y]) - centre)
-            if max(abs(x), abs(y - 8)) > 34:
+            if abs(x) > ahead * 0.7 + 14 or not -26 < y < ahead + 14:
                 continue
             colour = "red" if row.is_ego else COLOURS[row.agent_type]
             if row.agent_id == marked:
@@ -60,20 +60,23 @@ def draw(target: str, label: str, axes: np.ndarray) -> None:
                 transform=matplotlib.transforms.Affine2D().rotate(angle).translate(x, y) + ax.transData,
             )
             ax.add_patch(box)
-            if row.agent_type == "VEHICLE" and not row.is_ego and abs(x) < 9 and 0 < y < 27:
+            if row.agent_type == "VEHICLE" and not row.is_ego and abs(x) < 9 and 0 < y < ahead - 1:
                 ax.text(x + 1.5, y, f"{np.hypot(row.velocity_x, row.velocity_y):.0f}", fontsize=7, va="center")
             if row.agent_type != "VEHICLE" and not row.is_ego:
                 ax.add_patch(plt.Circle((x, y), 1.4, fill=False, color=colour, lw=0.8))
         speed = np.hypot(*ego.loc[when, ["velocity_x", "velocity_y"]])
         ax.set_title(f"{label} {when / 1000:.1f}s {speed:.1f} m/s", fontsize=7, pad=2)
-        ax.set(xlim=(-20, 20), ylim=(-12, 28), aspect="equal", xticks=[], yticks=[])
+        ax.set(xlim=(-ahead / 2 - 6, ahead / 2 + 6), ylim=(-12, ahead), aspect="equal", xticks=[], yticks=[])
 
 
 if __name__ == "__main__":
     targets = sys.argv[2:]
+    ahead = 28  # metres shown in front of the ego
+    if targets[0].startswith("--ahead="):
+        ahead = int(targets.pop(0).split("=")[1])
     fig, grid = plt.subplots(len(targets), MOMENTS, figsize=(2 * MOMENTS, 2.1 * len(targets)), squeeze=False)
     for number, (name, row_axes) in enumerate(zip(targets, grid, strict=True), start=1):
-        draw(name, f"#{number}", row_axes)
+        draw(name, f"#{number}", row_axes, ahead)
     fig.tight_layout(pad=0.3)
     Path(sys.argv[1]).parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(sys.argv[1], dpi=100)

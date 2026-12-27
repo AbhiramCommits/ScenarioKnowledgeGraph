@@ -9,6 +9,8 @@ import pandas as pd
 from skg.bench.evaluate import compute_metrics
 
 OUT = Path("results/av2")
+TOP = 5  # results judged per query and method
+RANDOM_JUDGED = 15
 
 
 def main() -> None:
@@ -20,26 +22,28 @@ def main() -> None:
     per_query: dict = {}
     for query, methods in data["runs"].items():
         for method, found in methods.items():
-            missing = set(found) - seen[query]
+            missing = set(found[:TOP]) - seen[query]
             if missing:
                 raise SystemExit(f"{query}/{method}: {len(missing)} results were never judged")
-            per_query.setdefault(method, {})[query] = compute_metrics(found, relevant[query])
+            per_query.setdefault(method, {})[query] = compute_metrics(found, relevant[query], TOP)
 
     overall = {
         method: {
-            name: round(sum(m[name] for m in scores.values()) / len(scores), 3)
-            for name in ("P@5", "P@10", "MRR", "nDCG@10")
+            name: round(sum(m[name] for m in scores.values()) / len(scores), 3) for name in ("P@5", "MRR", "nDCG@5")
         }
         for method, scores in per_query.items()
     }
-    scenes = set(data["random_scenes"])
+    scenes = set(data["random_scenes"][:RANDOM_JUDGED])
+    for query, judged_scenes in seen.items():
+        if scenes - judged_scenes:
+            raise SystemExit(f"{query}: some random scenes were never judged")
     chance = {q: round(len(relevant[q] & scenes) / len(scenes), 3) for q in data["runs"]}
     events = pd.read_csv(OUT / "event_checks.csv")
     checks = {t: f"{int(rows['correct'].sum())}/{len(rows)}" for t, rows in events.groupby("rel_type")}
     metrics = {
         "overall": overall,
-        "precision_at_10_by_query": {
-            q: {m: per_query[m][q]["P@10"] for m in per_query} | {"random": chance[q]} for q in data["runs"]
+        "precision_at_5_by_query": {
+            q: {m: per_query[m][q]["P@5"] for m in per_query} | {"random": chance[q]} for q in data["runs"]
         },
         "scenes_judged": int(judged["scenario_id"].nunique()),
         "judgements": len(judged),
