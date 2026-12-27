@@ -26,6 +26,7 @@ AGENT_TYPES = {
     "pedestrian": "PEDESTRIAN",
 }
 MAX_LANE_DISTANCE_M = 3.0
+EDGE_STEPS = 5  # dropped at both ends of every track, see trim_edges
 
 
 def list_scenarios(n: int) -> list[str]:
@@ -83,8 +84,21 @@ def assign_lanes(xy: np.ndarray, heading: np.ndarray, lanes: dict) -> np.ndarray
     return lane_ids
 
 
+def trim_edges(raw: pd.DataFrame) -> pd.DataFrame:
+    """Drop the first and last half second of every track.
+
+    The dataset's smoothing squeezes positions together there, and speeds often
+    read zero in the first frames and the last one. A car at 15 m/s would seem
+    to stop.
+    """
+    order = raw.sort_values(["track_id", "timestep"]).groupby("track_id")
+    keep = (order.cumcount() >= EDGE_STEPS) & (order.cumcount(ascending=False) >= EDGE_STEPS)
+    return raw[keep.reindex(raw.index)]
+
+
 def to_tracks(raw: pd.DataFrame, lane_map: dict) -> pd.DataFrame:
     """Convert one raw scenario to the track schema in ``skg.logs.schema``."""
+    raw = trim_edges(raw)
     is_ego = raw["track_id"] == "AV"
     raw = raw[is_ego | raw["object_type"].isin(AGENT_TYPES)]
     is_ego = raw["track_id"] == "AV"
