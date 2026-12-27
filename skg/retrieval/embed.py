@@ -1,39 +1,20 @@
-"""Scenario embeddings."""
+"""Sentence embeddings for scenario descriptions and queries."""
 
-from pathlib import Path
+from collections.abc import Callable
 
 import numpy as np
-import pandas as pd
+
+Encoder = Callable[[list[str]], np.ndarray]
+MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 
 
-def embed_scenarios(summary_df: pd.DataFrame) -> np.ndarray:
-    """Embed scenarios from summary stats."""
-    features = []
+def load_encoder(name: str = MODEL) -> Encoder:
+    """Load a small sentence model. Needs ``pip install -e .[text]``."""
+    from sentence_transformers import SentenceTransformer
 
-    for _, row in summary_df.iterrows():
-        feat = [
-            float(row.get("n_agents", 1)),
-            float(row.get("duration_steps", 50)),
-            float(row.get("min_ttc", 5.0)),
-            float(row.get("max_speed", 15.0)),
-        ]
-        features.append(feat)
+    model = SentenceTransformer(name, device="cpu")
 
-    features = np.array(features, dtype=np.float32)
+    def encode(texts: list[str]) -> np.ndarray:
+        return np.asarray(model.encode(texts, normalize_embeddings=True, batch_size=64), dtype=np.float32)
 
-    # Normalize
-    mean = features.mean(axis=0, keepdims=True)
-    std = features.std(axis=0, keepdims=True) + 1e-6
-    features = (features - mean) / std
-
-    return features
-
-
-def save_embeddings(embeddings: np.ndarray, path: str | Path) -> None:
-    """Save embeddings to disk."""
-    np.save(path, embeddings)
-
-
-def load_embeddings(path: str | Path) -> np.ndarray:
-    """Load embeddings from disk."""
-    return np.load(path)
+    return encode

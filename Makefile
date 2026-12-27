@@ -1,11 +1,12 @@
-.PHONY: install test smoke bench all clean help
+.PHONY: install test smoke av2 bench all clean help
 
 help:
 	@echo "ScenarioKnowledgeGraph targets:"
 	@echo "  install    Install dependencies"
 	@echo "  test       Run test suite"
 	@echo "  smoke      Run smoke test (200 scenarios)"
-	@echo "  bench      Run full benchmark (10k scenarios)"
+	@echo "  av2        Download 4,000 real scenarios and build the graph"
+	@echo "  bench      Run the search benchmark on them"
 	@echo "  all        Generate, extract, index, benchmark"
 	@echo "  clean      Remove generated data"
 
@@ -20,10 +21,14 @@ smoke:
 	python -m skg.extract.spark_job --in data/raw_smoke --out data/graph_smoke
 	python -c "from skg.graph import MemoryGraphStore; from skg.graph.loader import load_graph_from_parquet; s = MemoryGraphStore(); load_graph_from_parquet(s, 'data/graph_smoke'); print(f'Smoke test: {s.stats()}')"
 
-bench:
-	python scripts/run_full_benchmark.py
+av2:
+	python -m skg.logs.av2 --n 4000 --out data/av2
+	python -m skg.extract.spark_job --in data/av2 --out data/av2_graph
 
-all: install test smoke bench
+bench:
+	python scripts/benchmark_av2.py
+
+all: install test smoke av2 bench
 	@echo "All targets completed"
 
 clean:

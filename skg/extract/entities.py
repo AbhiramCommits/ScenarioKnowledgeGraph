@@ -6,25 +6,6 @@ from pyspark.sql import DataFrame
 from pyspark.sql.functions import col, lit
 
 
-def extract_scenarios(df: DataFrame) -> DataFrame:
-    """Extract Scenario nodes."""
-    now = datetime.utcnow().isoformat()
-
-    scenarios = (
-        df.select("scenario_id", "behavior_label", "description")
-        .distinct()
-        .select(
-            col("scenario_id"),
-            lit("Scenario").alias("node_label"),
-            col("behavior_label"),
-            col("description"),
-            lit(now).alias("ingested_at"),
-        )
-    )
-
-    return scenarios
-
-
 def extract_agents(df: DataFrame) -> DataFrame:
     """Extract Agent nodes."""
     now = datetime.utcnow().isoformat()
@@ -50,7 +31,8 @@ def extract_lanes(df: DataFrame) -> DataFrame:
     now = datetime.utcnow().isoformat()
 
     lanes = (
-        df.select("scenario_id", "lane_id")
+        df.filter(col("lane_id") != "")
+        .select("scenario_id", "lane_id")
         .distinct()
         .select(
             col("scenario_id"),
@@ -61,22 +43,3 @@ def extract_lanes(df: DataFrame) -> DataFrame:
     )
 
     return lanes
-
-
-def extract_traffic_controls(df: DataFrame) -> DataFrame:
-    """Extract TrafficControl nodes."""
-    now = datetime.utcnow().isoformat()
-
-    controls = (
-        df.select("scenario_id")
-        .distinct()
-        .select(
-            col("scenario_id"),
-            lit("control_0").alias("control_id"),
-            lit("TrafficControl").alias("node_label"),
-            lit("STOP").alias("control_type"),
-            lit(now).alias("ingested_at"),
-        )
-    )
-
-    return controls

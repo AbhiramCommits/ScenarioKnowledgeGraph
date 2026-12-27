@@ -1,83 +1,47 @@
 """Load graph data from Parquet files."""
 
 import json
+from collections import Counter
 from pathlib import Path
 
 import pandas as pd
 
 from skg.graph.store import GraphStore
 
+ID_COLUMNS = {"Scenario": "scenario_id", "Agent": "agent_id", "Lane": "lane_id"}
+
+
+def node_key(node_type: str, scenario_id: str, name: str) -> str:
+    """Agent and lane names repeat between scenarios, so prefix them."""
+    return scenario_id if node_type == "Scenario" else f"{scenario_id}/{name}"
+
 
 def load_graph_from_parquet(graph_store: GraphStore, data_dir: str | Path) -> dict:
-    """Load graph from Parquet files."""
+    """Load every node and edge written by the extraction job."""
     data_dir = Path(data_dir)
-    stats = {
-        "n_nodes_loaded": 0,
-        "n_edges_loaded": 0,
-        "node_types": {},
-        "edge_types": {},
+    node_types: Counter[str] = Counter()
+    edge_types: Counter[str] = Counter()
+
+    for node_file in sorted((data_dir / "nodes").glob("*/*.parquet")):
+        for row in pd.read_parquet(node_file).to_dict("records"):
+            node_type = row.pop("node_label")
+            key = node_key(node_type, row["scenario_id"], str(row[ID_COLUMNS[node_type]]))
+            graph_store.upsert_node(key, node_type, row)
+            node_types[node_type] += 1
+
+    for edge_file in sorted((data_dir / "edges").glob("*/*.parquet")):
+        for row in pd.read_parquet(edge_file).to_dict("records"):
+            scenario = row["scenario_id"]
+            src_type, dst_type, rel_type = row.pop("src_type"), row.pop("dst_type"), row.pop("rel_type")
+            src = node_key(src_type, scenario, str(row.pop("src_id")))
+            dst = node_key(dst_type, scenario, str(row.pop("dst_id")))
+            row["features"] = json.loads(row["features"])
+            graph_store.upsert_edge(src, src_type, rel_type, dst, dst_type, row)
+            edge_types[rel_type] += 1
+
+    return {
+        "n_nodes_loaded": sum(node_types.values()),
+        "n_edges_loaded": sum(edge_types.values()),
+        "node_types": dict(node_types),
+        "edge_types": dict(edge_types),
     }
-
-    # Load nodes
-    nodes_dir = data_dir / "nodes"
-    if nodes_dir.exists():
-        for node_file in nodes_dir.glob("*/*.parquet"):
-            try:
-                df = pd.read_parquet(node_file)
-                for _, row in df.iterrows():
-                    node_id = (
-                        str(row.get("scenario_id", ""))
-                        if "scenario_id" in row
-                        else (
-                            str(row.get("agent_id", ""))
-                            if "agent_id" in row
-                            else str(row.get("lane_id", "")) if "lane_id" in row else str(row.get("control_id", ""))
-                        )
-                    )
-                    node_type = str(row.get("node_label", "Unknown"))
-                    props = {
-                        k: v
-                        for k, v in row.items()
-                        if k not in ["scenario_id", "agent_id", "lane_id", "control_id", "node_label"]
-                    }
-                    props = {k: v for k, v in props.items() if pd.notna(v)}
-
-                    graph_store.upsert_node(node_id, node_type, props)
-                    stats["n_nodes_loaded"] += 1
-                    stats["node_types"][node_type] = stats["node_types"].get(node_type, 0) + 1
-            except Exception as e:
-                print(f"Warning: failed to load {node_file}: {e}")
-
-    # Load edges
-    edges_dir = data_dir / "edges"
-    if edges_dir.exists():
-        for edge_file in edges_dir.glob("*/*.parquet"):
-            try:
-                df = pd.read_parquet(edge_file)
-                for _, row in df.iterrows():
-                    src_id = str(row["src_id"])
-                    src_type = str(row["src_type"])
-                    rel_type = str(row["rel_type"])
-                    dst_id = str(row["dst_id"])
-                    dst_type = str(row["dst_type"])
-                    props = {
-                        k: v
-                        for k, v in row.items()
-                        if k not in ["src_id", "src_type", "rel_type", "dst_id", "dst_type"]
-                    }
-                    props = {k: v for k, v in props.items() if pd.notna(v)}
-
-                    # Parse features JSON if present
-                    if "features" in props and isinstance(props["features"], str):
-                        try:
-                            props["features"] = json.loads(props["features"])
-                        except ValueError:
-                            pass
-
-                    graph_store.upsert_edge(src_id, src_type, rel_type, dst_id, dst_type, props)
-                    stats["n_edges_loaded"] += 1
-                    stats["edge_types"][rel_type] = stats["edge_types"].get(rel_type, 0) + 1
-            except Exception as e:
-                print(f"Warning: failed to load {edge_file}: {e}")
-
-    return stats
