@@ -159,7 +159,7 @@ make bench    # Full 10k-scenario benchmark
 
 - **Synthetic Data**: 10k scenarios ≠ real Argoverse 2 / nuScenes distribution. Trajectories generated from simple kinematic patterns, not learning-based models.
 - **Scale**: Spark extraction on single machine. Cluster deployment would be straightforward (same code, different Spark config).
-- **GNN Baseline**: Placeholder only (no PyTorch Geometric link-prediction training in this build).
+- **GNN Baseline**: Placeholder only (I have not trained a PyTorch Geometric link-prediction model).
 - **Learned Fusion**: RRF weights fixed; could be learned from ranking losses.
 
 ## Roadmap
